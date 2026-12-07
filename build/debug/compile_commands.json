@@ -43,6 +43,24 @@
 },
 {
   "directory": "/home/mariam/uin-campus/build/debug",
+  "command": "/usr/bin/c++ -DUIN_VERSION=\\\"0.1.0\\\" -I/home/mariam/uin-campus/include -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles/uincampus_core.dir/src/personne.cpp.o -c /home/mariam/uin-campus/src/personne.cpp",
+  "file": "/home/mariam/uin-campus/src/personne.cpp",
+  "output": "CMakeFiles/uincampus_core.dir/src/personne.cpp.o"
+},
+{
+  "directory": "/home/mariam/uin-campus/build/debug",
+  "command": "/usr/bin/c++ -DUIN_VERSION=\\\"0.1.0\\\" -I/home/mariam/uin-campus/include -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles/uincampus_core.dir/src/enseignant.cpp.o -c /home/mariam/uin-campus/src/enseignant.cpp",
+  "file": "/home/mariam/uin-campus/src/enseignant.cpp",
+  "output": "CMakeFiles/uincampus_core.dir/src/enseignant.cpp.o"
+},
+{
+  "directory": "/home/mariam/uin-campus/build/debug",
+  "command": "/usr/bin/c++ -DUIN_VERSION=\\\"0.1.0\\\" -I/home/mariam/uin-campus/include -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles/uincampus_core.dir/src/administratif.cpp.o -c /home/mariam/uin-campus/src/administratif.cpp",
+  "file": "/home/mariam/uin-campus/src/administratif.cpp",
+  "output": "CMakeFiles/uincampus_core.dir/src/administratif.cpp.o"
+},
+{
+  "directory": "/home/mariam/uin-campus/build/debug",
   "command": "/usr/bin/c++ -I/home/mariam/uin-campus/include -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles/uin-campus.dir/app/main_relever.cpp.o -c /home/mariam/uin-campus/app/main_relever.cpp",
   "file": "/home/mariam/uin-campus/app/main_relever.cpp",
   "output": "CMakeFiles/uin-campus.dir/app/main_relever.cpp.o"
