@@ -16,12 +16,12 @@ class Enseignant : public Personne {
 public:
 /// @throws std::invalid_argument si l'état civil ou la spécialité est invalide
 Enseignant(EtatCivil etatCivil, Grade grade, std::string specialite);
+[[nodiscard]] std::string nomComplet() const override;
+[[nodiscard]] std::string_view statut() const override { return "Enseignant"; }
 [[nodiscard]] Grade grade() const { return grade_; }
 [[nodiscard]] const std::string& specialite() const { return specialite_; }
 /// Nom précédé du titre (« Dr Ibrahim Garba »).
 /// attention : masque Personne::nomComplet() : appelée à travers un Personne&,
-///c'est la version sans titre qui s'exécute (voir chapitre 13).
-[[nodiscard]] std::string nomComplet() const;
 /// Ajoute une UE aux enseignements assurés (sans effet si elle y est déjà).
 /// @throws std::invalid_argument si le code est vide
 void attribuerUE(std::string codeUE);

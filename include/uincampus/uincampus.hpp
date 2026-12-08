@@ -10,3 +10,4 @@
 #include "uincampus/enseignant.hpp"
 #include "uincampus/administratif.hpp"
 #include "uincampus/personne.hpp"
+#include "uincampus/evaluation.hpp"

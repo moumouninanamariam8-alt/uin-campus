@@ -25,6 +25,7 @@ public:
 explicit Etudiant(Identite identite);
 Etudiant(Identite identite, std::initializer_list<ResultatUE> resultats);
 [[nodiscard]] const std::string& matricule() const { return matricule_; }
+[[nodiscard]] std::string_view statut() const override { return "Étudiant"; }
 void enregistrerResultat(const UE& ue, Note note);
 [[nodiscard]] const std::vector<ResultatUE>& resultats() const { return resultats_; }
 [[nodiscard]] bool aDesResultats() const {return !resultats_.empty(); }

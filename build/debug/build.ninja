@@ -129,6 +129,14 @@ build CMakeFiles/uincampus_core.dir/src/administratif.cpp.o: CXX_COMPILER__uinca
   OBJECT_DIR = CMakeFiles/uincampus_core.dir
   OBJECT_FILE_DIR = CMakeFiles/uincampus_core.dir/src
 
+build CMakeFiles/uincampus_core.dir/src/evaluation.cpp.o: CXX_COMPILER__uincampus_core_unscanned_Debug /home/mariam/uin-campus/src/evaluation.cpp || cmake_object_order_depends_target_uincampus_core
+  DEFINES = -DUIN_VERSION=\"0.1.0\"
+  DEP_FILE = CMakeFiles/uincampus_core.dir/src/evaluation.cpp.o.d
+  FLAGS = -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer
+  INCLUDES = -I/home/mariam/uin-campus/include
+  OBJECT_DIR = CMakeFiles/uincampus_core.dir
+  OBJECT_FILE_DIR = CMakeFiles/uincampus_core.dir/src
+
 
 # =============================================================================
 # Link build statements for STATIC_LIBRARY target uincampus_core
@@ -137,7 +145,7 @@ build CMakeFiles/uincampus_core.dir/src/administratif.cpp.o: CXX_COMPILER__uinca
 #############################################
 # Link the static library libuincampus_core.a
 
-build libuincampus_core.a: CXX_STATIC_LIBRARY_LINKER__uincampus_core_Debug CMakeFiles/uincampus_core.dir/src/version.cpp.o CMakeFiles/uincampus_core.dir/src/regles.cpp.o CMakeFiles/uincampus_core.dir/src/saisie.cpp.o CMakeFiles/uincampus_core.dir/src/calculs.cpp.o CMakeFiles/uincampus_core.dir/src/note.cpp.o CMakeFiles/uincampus_core.dir/src/ue.cpp.o CMakeFiles/uincampus_core.dir/src/etudiant.cpp.o CMakeFiles/uincampus_core.dir/src/personne.cpp.o CMakeFiles/uincampus_core.dir/src/enseignant.cpp.o CMakeFiles/uincampus_core.dir/src/administratif.cpp.o
+build libuincampus_core.a: CXX_STATIC_LIBRARY_LINKER__uincampus_core_Debug CMakeFiles/uincampus_core.dir/src/version.cpp.o CMakeFiles/uincampus_core.dir/src/regles.cpp.o CMakeFiles/uincampus_core.dir/src/saisie.cpp.o CMakeFiles/uincampus_core.dir/src/calculs.cpp.o CMakeFiles/uincampus_core.dir/src/note.cpp.o CMakeFiles/uincampus_core.dir/src/ue.cpp.o CMakeFiles/uincampus_core.dir/src/etudiant.cpp.o CMakeFiles/uincampus_core.dir/src/personne.cpp.o CMakeFiles/uincampus_core.dir/src/enseignant.cpp.o CMakeFiles/uincampus_core.dir/src/administratif.cpp.o CMakeFiles/uincampus_core.dir/src/evaluation.cpp.o
   LANGUAGE_COMPILE_FLAGS = -g
   OBJECT_DIR = CMakeFiles/uincampus_core.dir
   POST_BUILD = :

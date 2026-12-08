@@ -35,7 +35,8 @@ src/ue.cpp
 src/etudiant.cpp
 src/personne.cpp
 src/enseignant.cpp
-src/administratif.cpp)
+src/administratif.cpp
+src/evaluation.cpp)
 
 target_include_directories(uincampus_core PUBLIC ${PROJECT_SOURCE_DIR}/include)
 target_compile_definitions(uincampus_core PRIVATE UIN_VERSION="${PROJECT_VERSION}")

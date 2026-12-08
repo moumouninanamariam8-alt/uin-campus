@@ -61,6 +61,12 @@
 },
 {
   "directory": "/home/mariam/uin-campus/build/debug",
+  "command": "/usr/bin/c++ -DUIN_VERSION=\\\"0.1.0\\\" -I/home/mariam/uin-campus/include -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles/uincampus_core.dir/src/evaluation.cpp.o -c /home/mariam/uin-campus/src/evaluation.cpp",
+  "file": "/home/mariam/uin-campus/src/evaluation.cpp",
+  "output": "CMakeFiles/uincampus_core.dir/src/evaluation.cpp.o"
+},
+{
+  "directory": "/home/mariam/uin-campus/build/debug",
   "command": "/usr/bin/c++ -I/home/mariam/uin-campus/include -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles/uin-campus.dir/app/main_relever.cpp.o -c /home/mariam/uin-campus/app/main_relever.cpp",
   "file": "/home/mariam/uin-campus/app/main_relever.cpp",
   "output": "CMakeFiles/uin-campus.dir/app/main_relever.cpp.o"

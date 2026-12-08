@@ -1,8 +1,12 @@
 #include "uincampus/personne.hpp"
 #include <format>
 #include <stdexcept>
+#include <type_traits>
 #include <utility>
 namespace uin {
+static_assert(std::is_abstract_v<Personne>);
+static_assert(std::has_virtual_destructor_v<Personne>);
+static_assert(!std::is_copy_constructible_v<Personne>);
 Personne::Personne(EtatCivil etatCivil) : etatCivil_{std::move(etatCivil)}
 {
 verifierNonVide(etatCivil_.nom, "Le nom");
