@@ -1,0 +1,9 @@
+residence,batiment,numero_chambre,type,capacite,loyer_fcfa,etat,occupants
+Residence Centrale,Batiment A,101,double,2,15000,libre,
+Residence Centrale,Batiment A,102,simple,1,20000,libre,
+Residence Centrale,Batiment A,103,double,2,15000,partiellement_occupee,M-0100
+Residence Centrale,Batiment A,104,simple,1,20000,en_travaux,
+Residence Centrale,Batiment B,201,simple,1,20000,libre,
+Residence Centrale,Batiment B,202,double,2,15000,libre,
+Residence Nord,Batiment C,301,simple,1,18000,libre,
+Residence Nord,Batiment C,302,double,2,13000,libre,
