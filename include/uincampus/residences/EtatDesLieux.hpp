@@ -4,13 +4,23 @@
 #include <string>
 #include <string_view>
 #include <vector>
-#include "uincampus/residences/Date.h"
-#include "uincampus/residences/Residence.h"
-#include "uincampus/residences/Sejour.h"
+#include "uincampus/residences/Date.hpp"
+#include "uincampus/residences/Residence.hpp"
+#include "uincampus/residences/Sejour.hpp"
 namespace uin::residences {
 enum class TypeEtatDesLieux { Entree, Sortie };
 // Du meilleur au pire : l'ordre des valeurs compte (Bon < Usage < Degrade).
 enum class EtatElement { Bon, Usage, Degrade };
+// Ajouts utilisés par la gestion.
+using TypeEtat = TypeEtatDesLieux;
+// ATTENTION : valeurs proposées, à confirmer par l'équipe.
+enum class EtatGeneral { Bon, Moyen, Mauvais };
+inline constexpr std::array<std::pair<TypeEtat, std::string_view>, 2> kNomsTypeEtat{
+{{TypeEtat::Entree, "entree"}, {TypeEtat::Sortie, "sortie"}}};
+inline constexpr std::array<std::pair<EtatGeneral, std::string_view>, 3> kNomsEtatGeneral{
+{{EtatGeneral::Bon, "bon"}, {EtatGeneral::Moyen, "moyen"}, {EtatGeneral::Mauvais, "mauvais"}}};
+[[nodiscard]] inline std::string versTexte(TypeEtat t) { return enumVersTexte(kNomsTypeEtat, t); }
+[[nodiscard]] inline std::string versTexte(EtatGeneral e) { return enumVersTexte(kNomsEtatGeneral, e); }
 // Donnent le texte à afficher.
 [[nodiscard]] std::string_view texte(TypeEtatDesLieux type) noexcept;
 [[nodiscard]] std::string_view texte(EtatElement etat) noexcept;
@@ -33,6 +43,22 @@ class EtatDesLieux {
 public:
 EtatDesLieux(std::string matricule, EmplacementChambre emplacement, TypeEtatDesLieux type,
 Date date); // lance ErreurResidence si invalide
+// Ajout : fiche rattachée à un séjour, avec un état général.
+EtatDesLieux(std::string id, std::string sejourId, TypeEtat type, Date date, EtatGeneral etat,
+std::string commentaire)
+: type_{type}, date_{date}, id_{std::move(id)}, sejourId_{std::move(sejourId)}, etat_{etat},
+commentaire_{std::move(commentaire)} {
+validerTexte("identifiant d'etat des lieux", id_);
+validerTexte("identifiant de sejour", sejourId_);
+if (!date_.ok()) throw ErreurResidence("etat des lieux : date invalide");
+if (commentaire_.find_first_of(";\r\n") != std::string::npos) {
+throw ErreurResidence("etat des lieux : observations invalides");
+}
+}
+[[nodiscard]] const std::string& id() const noexcept { return id_; }
+[[nodiscard]] const std::string& sejourId() const noexcept { return sejourId_; }
+[[nodiscard]] EtatGeneral etat() const noexcept { return etat_; }
+[[nodiscard]] const std::string& commentaire() const noexcept { return commentaire_; }
 [[nodiscard]] const std::string& matricule() const noexcept { return matricule_; }
 [[nodiscard]] const EmplacementChambre& emplacement() const noexcept { return emplacement_; }
 [[nodiscard]] TypeEtatDesLieux type() const noexcept { return type_; }
@@ -54,6 +80,10 @@ EmplacementChambre emplacement_;
 TypeEtatDesLieux type_;
 Date date_;
 std::vector<Observation> observations_;
+std::string id_;
+std::string sejourId_;
+EtatGeneral etat_{EtatGeneral::Bon};
+std::string commentaire_;
 };
 // Fiche d'entrée d'un séjour : mêmes étudiant, chambre, et date d'entrée que le séjour.
 [[nodiscard]] EtatDesLieux etatDesLieuxEntree(const Sejour& sejour);

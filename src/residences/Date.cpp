@@ -1,11 +1,11 @@
-#include "uincampus/residences/Date.h"
+#include "uincampus/residences/Date.hpp"
 #include <algorithm>
 #include <cctype>
 #include <charconv>
 #include <iomanip>
 #include <sstream>
 #include <system_error>
-#include "uincampus/residences/ErreurResidence.h"
+#include "uincampus/residences/ErreurResidence.hpp"
 namespace uin::residences {
 namespace {
 // Lit un nombre écrit uniquement avec des chiffres. Faux si le morceau est vide ou mal écrit.
@@ -63,5 +63,16 @@ return flux.str();
 long joursEntre(const Date& debut, const Date& fin) noexcept {
 const auto ecart = std::chrono::sys_days{fin} - std::chrono::sys_days{debut};
 return static_cast<long>(ecart.count());
+}
+Date aujourdhui() {
+    return Date{std::chrono::floor<std::chrono::days>(std::chrono::system_clock::now())};
+}
+
+Date dateDepuisTexte(std::string_view texte) {
+const auto date = texteVersDate(texte);
+if (!date) {
+throw ErreurResidence{"Date invalide : " + std::string{texte}};
+}
+return *date;
 }
 }// namespace uin::residences

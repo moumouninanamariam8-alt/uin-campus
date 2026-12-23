@@ -4,7 +4,7 @@
 #include <string>
 #include <string_view>
 #include <vector>
-#include "uincampus/residences/Chambre.h"
+#include "uincampus/residences/Chambre.hpp"
 namespace uin::residences {
 // Rôle : un bâtiment d'une résidence ; il possède ses chambres.
 // Invariants :
@@ -13,6 +13,16 @@ namespace uin::residences {
 class Batiment {
 public:
 Batiment(std::string code, std::string nom); // lance ErreurResidence si invalide
+// Ajouts utilisés par la gestion.
+[[nodiscard]] const std::string& id() const noexcept { return code_; }
+[[nodiscard]] const Chambre* trouverChambre(std::string_view numero) const noexcept {
+for (const Chambre& c : chambres_) if (c.numero() == numero) return &c;
+return nullptr;
+}
+[[nodiscard]] Chambre* trouverChambre(std::string_view numero) noexcept {
+for (Chambre& c : chambres_) if (c.numero() == numero) return &c;
+return nullptr;
+}
 [[nodiscard]] const std::string& code() const noexcept { return code_; }
 [[nodiscard]] const std::string& nom() const noexcept { return nom_; }
 [[nodiscard]] const std::vector<Chambre>& chambres() const noexcept { return chambres_; }

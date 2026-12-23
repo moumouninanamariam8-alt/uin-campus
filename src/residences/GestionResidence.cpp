@@ -242,7 +242,7 @@ void GestionResidence::enregistrerSortie(std::string_view matricule, const Date&
 
     Attribution* a = chercherAttribution(it->attributionId());
     Chambre* c = chercherChambre(it->batimentId(), it->numeroChambre());
-    if (a == nullptr || c == nullptr || !a->active() || c->occupants() == 0) {
+    if (a == nullptr || c == nullptr || !a->active() || c->nombreOccupants() == 0) {
         throw ErreurResidence("donnees incoherentes pour le sejour " + it->id());
     }
     EtatDesLieux edl{prochainId('E', etats_.size()), it->id(), TypeEtat::Sortie, date, etat, observations};
@@ -353,9 +353,9 @@ void GestionResidence::verifierCoherence() const {
                 const auto actives = std::ranges::count_if(attributions_, [&](const Attribution& a) {
                     return a.active() && a.batimentId() == b.id() && a.numeroChambre() == c.numero();
                 });
-                if (actives != c.occupants()) {
+                if (actives != static_cast<std::ptrdiff_t>(c.nombreOccupants())) {
                     throw ErreurResidence("chambre " + b.id() + "/" + c.numero() + " : " +
-                                          std::to_string(c.occupants()) + " occupant(s) declare(s) mais " +
+                                          std::to_string(c.nombreOccupants()) + " occupant(s) declare(s) mais " +
                                           std::to_string(actives) + " attribution(s) active(s)");
                 }
             }

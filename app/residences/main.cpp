@@ -4,6 +4,7 @@
 #include "uincampus/residences/Persistence.hpp"
 #include "uincampus/residences/Rapports.hpp"
 
+#include <algorithm>
 #include <charconv>
 #include <filesystem>
 #include <fstream>

@@ -1,8 +1,9 @@
 #pragma once
 #include <optional>
 #include <string>
-#include "uincampus/residences/Date.h"
-#include "uincampus/residences/Residence.h"
+#include <utility>
+#include "uincampus/residences/Date.hpp"
+#include "uincampus/residences/Residence.hpp"
 namespace uin::residences {
 // Rôle : le séjour d'un étudiant dans une chambre, de sa date d'entrée à sa date de sortie.
 // Il retient l'étudiant par son matricule et la chambre par son emplacement (identifiants).
@@ -13,6 +14,24 @@ namespace uin::residences {
 class Sejour {
 public:
 Sejour(std::string matricule, EmplacementChambre emplacement, Date dateEntree);
+// Ajouts utilisés par la gestion.
+Sejour(std::string id, std::string attributionId, std::string matricule, std::string batimentId,
+std::string numeroChambre, Date entree, std::optional<Date> sortie = std::nullopt)
+: Sejour(std::move(matricule),
+EmplacementChambre{std::move(batimentId), std::move(numeroChambre)}, entree) {
+id_ = std::move(id);
+attributionId_ = std::move(attributionId);
+validerTexte("identifiant de sejour", id_);
+validerTexte("identifiant d'attribution", attributionId_);
+if (sortie) terminer(*sortie);
+}
+[[nodiscard]] const std::string& id() const noexcept { return id_; }
+[[nodiscard]] const std::string& attributionId() const noexcept { return attributionId_; }
+[[nodiscard]] const std::string& batimentId() const noexcept { return emplacement_.codeBatiment; }
+[[nodiscard]] const std::string& numeroChambre() const noexcept { return emplacement_.numeroChambre; }
+[[nodiscard]] const Date& entree() const noexcept { return dateEntree_; }
+[[nodiscard]] const std::optional<Date>& sortie() const noexcept { return dateSortie_; }
+[[nodiscard]] bool actif() const noexcept { return estEnCours(); }
 [[nodiscard]] const std::string& matricule() const noexcept { return matricule_; }
 [[nodiscard]] const EmplacementChambre& emplacement() const noexcept { return emplacement_; }
 [[nodiscard]] const Date& dateEntree() const noexcept { return dateEntree_; }
@@ -31,6 +50,8 @@ std::string matricule_;
 EmplacementChambre emplacement_;
 Date dateEntree_;
 std::optional<Date> dateSortie_;
+std::string id_;
+std::string attributionId_;
 };
 // Enregistre l'entrée d'un étudiant : le loge dans la chambre et crée son séjour.
 // Lance ErreurResidence si le séjour est invalide, si l'étudiant est déjà logé dans la

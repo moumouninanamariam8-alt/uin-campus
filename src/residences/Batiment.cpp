@@ -1,9 +1,9 @@
-#include "uincampus/residences/Batiment.h"
+#include "uincampus/residences/Batiment.hpp"
 #include <algorithm>
 #include <numeric>
 #include <utility>
-#include "uincampus/residences/ErreurResidence.h"
-#include "uincampus/residences/Validation.h"
+#include "uincampus/residences/ErreurResidence.hpp"
+#include "uincampus/residences/Validation.hpp"
 namespace uin::residences {
 Batiment::Batiment(std::string code, std::string nom)
 : code_{std::move(code)}, nom_{std::move(nom)} {

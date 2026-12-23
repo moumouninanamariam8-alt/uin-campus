@@ -3,9 +3,10 @@
 #include <optional>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
-#include "uincampus/residences/Batiment.h"
-#include "uincampus/residences/Chambre.h"
+#include "uincampus/residences/Batiment.hpp"
+#include "uincampus/residences/Chambre.hpp"
 namespace uin::residences {
 // Rôle : indique où se trouve une chambre (quel bâtiment, quel numéro).
 // Invariant : aucun, c'est un simple paquet de deux textes, comparable avec ==.
@@ -21,6 +22,28 @@ bool operator==(const EmplacementChambre&) const = default;
 class Residence {
 public:
 Residence(std::string code, std::string nom); // lance ErreurResidence si invalide
+// Ajouts utilisés par la gestion.
+Residence(std::string code, std::string nom, std::string adresse)
+: Residence(std::move(code), std::move(nom)) { adresse_ = std::move(adresse); }
+[[nodiscard]] const std::string& id() const noexcept { return code_; }
+[[nodiscard]] const std::string& adresse() const noexcept { return adresse_; }
+[[nodiscard]] const Batiment* trouverBatiment(std::string_view code) const noexcept {
+for (const Batiment& b : batiments_) if (b.code() == code) return &b;
+return nullptr;
+}
+[[nodiscard]] Batiment* trouverBatiment(std::string_view code) noexcept {
+for (Batiment& b : batiments_) if (b.code() == code) return &b;
+return nullptr;
+}
+[[nodiscard]] int places() const noexcept { return static_cast<int>(capaciteTotale()); }
+[[nodiscard]] int occupees() const noexcept { return static_cast<int>(nombreOccupants()); }
+// Occupe la première place libre ; donne (bâtiment, numéro) ou rien.
+[[nodiscard]] std::optional<std::pair<std::string, std::string>> occuperPremierePlace() {
+const auto lieu = premiereChambrePouvantAccueillir();
+if (!lieu) return std::nullopt;
+chambre(lieu->codeBatiment, lieu->numeroChambre).occuper();
+return std::pair{lieu->codeBatiment, lieu->numeroChambre};
+}
 [[nodiscard]] const std::string& code() const noexcept { return code_; }
 [[nodiscard]] const std::string& nom() const noexcept { return nom_; }
 [[nodiscard]] const std::vector<Batiment>& batiments() const noexcept { return batiments_; }
@@ -47,6 +70,7 @@ private:
 std::string code_;
 std::string nom_;
 std::vector<Batiment> batiments_;
+std::string adresse_;
 };
 }
 // namespace uin::residences

@@ -1,8 +1,8 @@
-#include "uincampus/residences/Chambre.h"
+#include "uincampus/residences/Chambre.hpp"
 #include <algorithm>
 #include <cctype>
 #include <utility>
-#include "uincampus/residences/ErreurResidence.h"
+#include "uincampus/residences/ErreurResidence.hpp"
 namespace uin::residences {
 std::string_view texte(TypeChambre type) noexcept {
 return type == TypeChambre::Simple ? "simple" : "double";
@@ -19,11 +19,35 @@ if (numeroVide) {
 throw ErreurResidence{"Chambre : le numéro ne peut pas être vide."};
 }
 }
+Chambre::Chambre(std::string numero, TypeChambre type, EtatChambre etat, int occupants)
+: Chambre(std::move(numero), type) {
+if (occupants < 0 || static_cast<std::size_t>(occupants) > capacite()
+|| (etat == EtatChambre::EnMaintenance && occupants != 0)) {
+throw ErreurResidence{"Chambre " + numero_ + " : nombre d'occupants invalide."};
+}
+etat_ = etat;
+anonymes_ = static_cast<std::size_t>(occupants);
+}
+void Chambre::occuper() {
+if (!peutAccueillir()) {
+throw ErreurResidence{"Chambre " + numero_ + " : aucune place disponible."};
+}
+++anonymes_;
+}
+void Chambre::liberer() {
+if (anonymes_ > 0) {
+--anonymes_;
+} else if (!occupants_.empty()) {
+occupants_.pop_back();
+} else {
+throw ErreurResidence{"Chambre " + numero_ + " : déjà vide."};
+}
+}
 std::size_t Chambre::capacite() const noexcept {
 return type_ == TypeChambre::Simple ? 1 : 2;
 }
 std::size_t Chambre::placesLibres() const noexcept {
-return capacite() - occupants_.size(); // jamais négatif grâce à l'invariant
+return capacite() - nombreOccupants(); // jamais négatif grâce à l'invariant
 }
 bool Chambre::estPleine() const noexcept { return placesLibres() == 0; }
 bool Chambre::estDemiOccupee() const noexcept {

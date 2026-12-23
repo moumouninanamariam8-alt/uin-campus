@@ -1,7 +1,7 @@
-#include "uincampus/residences/Sejour.h"
+#include "uincampus/residences/Sejour.hpp"
 #include <utility>
-#include "uincampus/residences/ErreurResidence.h"
-#include "uincampus/residences/Validation.h"
+#include "uincampus/residences/ErreurResidence.hpp"
+#include "uincampus/residences/Validation.hpp"
 namespace uin::residences {
 Sejour::Sejour(std::string matricule, EmplacementChambre emplacement, Date dateEntree)
 : matricule_{std::move(matricule)},

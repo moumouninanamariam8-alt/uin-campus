@@ -1,9 +1,9 @@
-#include "uincampus/residences/EtatDesLieux.h"
+#include "uincampus/residences/EtatDesLieux.hpp"
 #include <algorithm>
 #include <iterator>
 #include <utility>
-#include "uincampus/residences/ErreurResidence.h"
-#include "uincampus/residences/Validation.h"
+#include "uincampus/residences/ErreurResidence.hpp"
+#include "uincampus/residences/Validation.hpp"
 namespace uin::residences {
 std::string_view texte(TypeEtatDesLieux type) noexcept {
 return type == TypeEtatDesLieux::Entree ? "entrée" : "sortie";

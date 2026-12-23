@@ -43,7 +43,7 @@ void verifierEcriture(std::ofstream& sortie, const std::filesystem::path& chemin
 std::vector<StatOccupation> Rapports::occupation(const GestionResidence& gestion) {
     std::vector<StatOccupation> lignes;
     for (const Residence& r : gestion.residences()) {
-        lignes.push_back({r.id(), r.nom(), r.nombreChambres(), r.places(), r.occupees()});
+        lignes.push_back({r.id(), r.nom(), static_cast<int>(r.nombreChambres()), r.places(), r.occupees()});
     }
     return lignes;
 }

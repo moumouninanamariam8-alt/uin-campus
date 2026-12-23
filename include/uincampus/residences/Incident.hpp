@@ -1,5 +1,6 @@
 #pragma once
 #include "uincampus/residences/Chambre.hpp"
+#include "uincampus/residences/Date.hpp"
 
 #include <string>
 

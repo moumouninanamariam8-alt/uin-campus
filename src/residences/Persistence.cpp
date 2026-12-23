@@ -64,7 +64,7 @@ void ecrire(std::ostream& os, const GestionResidence& g) {
             os << "B;" << r.id() << ';' << b.id() << ';' << b.nom() << '\n';
             for (const Chambre& c : b.chambres()) {
                 os << "C;" << b.id() << ';' << c.numero() << ';' << versTexte(c.type()) << ';'
-                   << versTexte(c.etat()) << ';' << c.occupants() << '\n';
+                   << versTexte(c.etat()) << ';' << c.nombreOccupants() << '\n';
             }
         }
     }
@@ -83,7 +83,7 @@ void ecrire(std::ostream& os, const GestionResidence& g) {
     }
     for (const EtatDesLieux& e : g.etatsDesLieux()) {
         os << "E;" << e.id() << ';' << e.sejourId() << ';' << versTexte(e.type()) << ';' << dateVersTexte(e.date())
-           << ';' << versTexte(e.etat()) << ';' << e.observations() << '\n';
+           << ';' << versTexte(e.etat()) << ';' << e.commentaire() << '\n';
     }
     for (const Loyer& l : g.loyers()) {
         os << "L;" << l.id() << ';' << l.sejourId() << ';' << l.mois() << ';' << l.annee() << ';'

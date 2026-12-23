@@ -14,4 +14,8 @@ using Date = std::chrono::year_month_day;
 [[nodiscard]] std::string dateVersTexte(const Date& date);
 // Nombre de jours de `debut` à `fin` (négatif si `fin` est avant `debut`). Dates valides exigées.
 [[nodiscard]] long joursEntre(const Date& debut, const Date& fin) noexcept;
+// Comme texteVersDate, mais lance ErreurResidence si le texte est invalide.
+[[nodiscard]] Date dateDepuisTexte(std::string_view texte);
+// Date du jour (heure UTC).
+[[nodiscard]] Date aujourdhui();
 }  // namespace uin::residences
