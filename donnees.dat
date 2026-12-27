@@ -1,0 +1,10 @@
+#UIN-RESIDENCES;1
+R;1;aliya;lazaret
+B;1;1;RSD-01
+C;1;10;simple;disponible;1
+D;1;2504009;100;favorable;15;attribuee
+A;A1;1;2504009;1;10;2026-12-09;1
+S;S1;A1;2504009;1;10;2026-12-20;
+E;E1;S1;entree;2026-12-20;moyen;
+L;L1;S1;2;2023;200000;100000
+I;I1;S1;panne d'electriciter;2026-12-20;en_cours
