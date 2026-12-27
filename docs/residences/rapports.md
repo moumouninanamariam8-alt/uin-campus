@@ -58,6 +58,6 @@ Reprendre et mettre à jour depuis `docs/conception.md` :
 
 ## 7. Annexes
 
-- **Demandes de modification du socle** : ya une modification au niveau de CMakeLists.txt,y compris au niveau du programme principale.
+- **Demandes de modification du socle** : ya une modification au niveau de CMakeLists.txt,y compris au niveau du programme principale,ya egalement une modification au niveau du README.md.
 - **Déclaration d'usage d'outils d'assistance** : Pour l'assitance on a utiliser CLAUDE et chatGPT(rediger le rapport,comprendre les erreurs de compilation e surtout comprendre le projet qui nous a ete demandee de realiser).Sa nous a aider a la redaction du rapport,correction de CMake,adapter des tests correction de differents codes etc...
 - **Sources citées** : le cours de POO du ZIP envoyer,la documentation C++ dont std::variant
