@@ -1,1 +1,0 @@
-/usr/bin/c++ "CMakeFiles/uin-campus.dir/app/residences/main.cpp.o" -o uin-campus  libuincampus_core.a 

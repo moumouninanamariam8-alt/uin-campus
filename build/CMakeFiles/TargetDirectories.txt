@@ -1,9 +1,0 @@
-/home/mariam/uin-campus/build/CMakeFiles/uincampus_core.dir
-/home/mariam/uin-campus/build/CMakeFiles/uin-campus.dir
-/home/mariam/uin-campus/build/CMakeFiles/test_attribution.dir
-/home/mariam/uin-campus/build/CMakeFiles/test_chambre.dir
-/home/mariam/uin-campus/build/CMakeFiles/test_liste_attente.dir
-/home/mariam/uin-campus/build/CMakeFiles/test_sejour.dir
-/home/mariam/uin-campus/build/CMakeFiles/test.dir
-/home/mariam/uin-campus/build/CMakeFiles/edit_cache.dir
-/home/mariam/uin-campus/build/CMakeFiles/rebuild_cache.dir
