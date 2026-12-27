@@ -39,15 +39,15 @@ Reprendre et mettre à jour depuis `docs/conception.md` :
 
 ## 4. Réalisation
 
-- **Organisation du code** : `include/uincampus/residences/`, `src/`, `app/main.cpp`, `tests/`, `donnees/` ; CMake 
-- **Points techniques remarquables** :  `std::variant` represente les états d'une demande,le patron strategique permet de changer la  politiques en classement,l'attribution offre la garantie forte.
+- **Organisation du code** : `include/uincampus/residences/`, `src/`, `app/main.cpp`, `tests/`, `donnees/` ; CMake et CI 
+- **Points techniques remarquables** :  une enumeration StatutDemande represente les etats d'une demande.Le patron Strategique permet de changer la politique de classement.
 - **Difficultés rencontrées et solutions** : la difficultes rencontrer c'est lors de la compilation comme le code a ete scinde en 3 partie alors les codes ne se ressemblait pas ya des partie qui ne se trouvit pas dans les restes des codes alors pour resoudre le probleme ont a fait la correction des tout les codes a partir de nos codes qu'on a fait afin de pouvoir les compiler sans problemes. 
 
 ## 5. Qualité
 
 - **Stratégie de test** : le test sont dans tests/residences/ et se lancent avec CTest.Les quatre tests(attribution,chambre,lista d'attente,sejour) reussissent.
 - **Couverture** : non mesuree
-- **Outils et CI** : compilation avec CMake Integration continue non mise en place
+- **Outils et CI** : compilation avec CMake(GCC 14.2.0,C++23,options -Wall -Wextra -Wpedantic -Wshadow -Wconversion).Integratin continue prepare avec GitHub actions(.github/workflows/ci.yml,GCC 14 et CLang 18).
 - **Résultats de la revue croisée** : aucune revue croisee documentee
 
 ## 6. Bilan
