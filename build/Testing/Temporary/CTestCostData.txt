@@ -1,0 +1,5 @@
+attribution 3 0.00095062
+chambre 2 0.0014933
+liste_attente 1 0.00234419
+sejour 3 0.00119682
+---

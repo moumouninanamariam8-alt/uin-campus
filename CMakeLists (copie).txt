@@ -1,0 +1,56 @@
+cmake_minimum_required(VERSION 3.25)
+project(UINCampus
+  VERSION 0.1.0
+  DESCRIPTION "Systeme de gestion academique de l'UIN"
+  LANGUAGES CXX)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+option(UIN_ACTIVER_SANITIZERS "Activer AddressSanitizer et UBSan" OFF)
+
+# --- Options communes a toutes les cibles -----------------------
+add_library(uincampus_options INTERFACE)
+target_compile_features(uincampus_options INTERFACE cxx_std_23)
+if(MSVC)
+  target_compile_options(uincampus_options INTERFACE /W4 /permissive-)
+else()
+  target_compile_options(uincampus_options INTERFACE
+    -Wall -Wextra -Wpedantic -Wshadow -Wconversion)
+endif()
+if(UIN_ACTIVER_SANITIZERS AND NOT MSVC)
+  target_compile_options(uincampus_options INTERFACE
+    -fsanitize=address,undefined -fno-omit-frame-pointer)
+  target_link_options(uincampus_options INTERFACE
+    -fsanitize=address,undefined)
+endif()
+
+# --- Module Residences ------------------------------------------
+file(GLOB SOURCES_RESIDENCES CONFIGURE_DEPENDS
+  ${PROJECT_SOURCE_DIR}/src/residences/*.cpp)
+add_library(uincampus_residences ${SOURCES_RESIDENCES})
+target_include_directories(uincampus_residences PUBLIC ${PROJECT_SOURCE_DIR}/include)
+target_link_libraries(uincampus_residences PUBLIC uincampus_options)
+
+add_executable(uin-residences app/residences/main.cpp)
+target_link_libraries(uin-residences PRIVATE uincampus_residences)
+
+# --- Socle (seuls les fichiers presents sont compiles) ----------
+set(SOURCES_SOCLE)
+foreach(nom version regles saisie calculs note ue etudiant personne
+            enseignant administratif evaluation)
+  if(EXISTS ${PROJECT_SOURCE_DIR}/src/${nom}.cpp)
+    list(APPEND SOURCES_SOCLE src/${nom}.cpp)
+  else()
+    message(STATUS "Socle : src/${nom}.cpp absent, ignore")
+  endif()
+endforeach()
+
+if(SOURCES_SOCLE)
+  add_library(uincampus_core ${SOURCES_SOCLE})
+  target_include_directories(uincampus_core PUBLIC ${PROJECT_SOURCE_DIR}/include)
+  target_compile_definitions(uincampus_core PRIVATE UIN_VERSION="${PROJECT_VERSION}")
+  target_link_libraries(uincampus_core PRIVATE uincampus_options)
+
+  if(EXISTS ${PROJECT_SOURCE_DIR}/app/main_relever.cpp)
+    add_executable(uin-campus app/main_relever.cpp)
+    target_link_libraries(uin-campus PRIVATE uincampus_core uincampus_options)
+  endif()
+endif()

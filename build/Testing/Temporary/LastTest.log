@@ -1,0 +1,102 @@
+Start testing: Dec 26 23:40 WAT
+----------------------------------------------------------
+1/4 Testing: attribution
+1/4 Test: attribution
+Command: "/home/mariam/uin-campus/build/test_attribution"
+Directory: /home/mariam/uin-campus/build
+"attribution" start time: Dec 26 23:40 WAT
+Output:
+----------------------------------------------------------
+[OK]     politique : scores dans [0 ; 100] pour toutes les politiques
+[OK]     egalite de score departagee de facon deterministe (par identifiant)
+[OK]     deux politiques classent differemment les memes demandes
+[OK]     ERREUR : attribution impossible (plus de chambres) -> liste d'attente
+[OK]     ERREUR : matricule inconnu du socle refuse
+[OK]     ERREUR : donnees de demande invalides refusees
+[OK]     ajouterDemandes : tout ou rien (un doublon annule tout le lot)
+[OK]     chambre double : deux etudiants servis dans la meme chambre
+8/8 cas reussis
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"attribution" end time: Dec 26 23:40 WAT
+"attribution" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/4 Testing: chambre
+2/4 Test: chambre
+Command: "/home/mariam/uin-campus/build/test_chambre"
+Directory: /home/mariam/uin-campus/build
+"chambre" start time: Dec 26 23:40 WAT
+Output:
+----------------------------------------------------------
+[OK]     chambre simple : une place, occupee puis liberee
+[OK]     chambre double a moitie occupee : encore une place
+[OK]     ERREUR : occuper une chambre pleine est refuse sans effet
+[OK]     ERREUR : numero vide ou contenant ';' refuse
+[OK]     ERREUR : chambre en maintenance ne peut pas etre occupee
+[OK]     ERREUR : passer en maintenance une chambre occupee est refuse
+[OK]     limite : occupants = capacite accepte, capacite + 1 refuse
+[OK]     batiment et residence : doublons refuses, totaux corrects
+8/8 cas reussis
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"chambre" end time: Dec 26 23:40 WAT
+"chambre" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/4 Testing: liste_attente
+3/4 Test: liste_attente
+Command: "/home/mariam/uin-campus/build/test_liste_attente"
+Directory: /home/mariam/uin-campus/build
+"liste_attente" start time: Dec 26 23:40 WAT
+Output:
+----------------------------------------------------------
+[OK]     liste vide : prochain et depiler ne renvoient rien
+[OK]     ordre d'insertion respecte (premier arrive, premier servi)
+[OK]     ERREUR : doublon et identifiant invalide refuses sans effet
+[OK]     retirer : renvoie vrai si present, faux sinon
+[OK]     la liste suit le classement de la politique apres attribution
+[OK]     annuler une demande en attente la retire de la liste
+[OK]     ERREUR : demande annulee ne revient pas en arriere
+7/7 cas reussis
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"liste_attente" end time: Dec 26 23:40 WAT
+"liste_attente" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/4 Testing: sejour
+4/4 Test: sejour
+Command: "/home/mariam/uin-campus/build/test_sejour"
+Directory: /home/mariam/uin-campus/build
+"sejour" start time: Dec 26 23:40 WAT
+Output:
+----------------------------------------------------------
+[OK]     entree puis sortie : etats des lieux et chambre liberee
+[OK]     sortie puis reattribution : la chambre liberee sert la liste d'attente
+[OK]     ERREUR : sortie sans sejour actif refusee
+[OK]     ERREUR : sortie anterieure a l'entree refusee, rien ne change
+[OK]     loyer : payer exactement le du solde le loyer (limite)
+[OK]     ERREUR : paiement superieur au reste, montant negatif, loyer en double
+[OK]     montant : operateurs et affichage 12 500 FCFA
+[OK]     ALLER-RETOUR fichier : sauvegarde puis rechargement identiques
+[OK]     ERREUR : fichier corrompu refuse avec fichier:ligne:cause
+[OK]     ERREUR : occupants incoherents avec les attributions refuses au chargement
+[OK]     import de demandes : erreurs par ligne, rien d'importe si une ligne est invalide
+[OK]     export CSV : BOM, point-virgule, virgule decimale
+12/12 cas reussis
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"sejour" end time: Dec 26 23:40 WAT
+"sejour" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 26 23:40 WAT

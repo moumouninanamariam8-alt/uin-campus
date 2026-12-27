@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/test_sejour.dir/tests/residences/test_sejour.cpp.o -o test_sejour  libuincampus_core.a 

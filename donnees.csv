@@ -1,0 +1,21 @@
+#UIN-RESIDENCES;1
+R;1;Bachir;Lazaret
+B;1;101;RSD-01
+C;101;12;double;disponible;0
+R;2;ALI;Koira kano
+B;2;2;Bloc A
+C;2;11;double;disponible;0
+D;1;2609001;50;moyenne;14;attribuee
+D;2;2504001;10;tres_difficile;10;attribuee
+A;A1;1;2609001;101;12;2026-09-01;0
+A;A2;2;2504001;101;12;2026-09-12;0
+S;S1;A1;2609001;101;12;2026-09-01;2027-09-01
+S;S2;A2;2504001;101;12;2026-12-12;2027-12-12
+E;E1;S1;entree;2026-09-01;bon;
+E;E2;S1;sortie;2027-09-01;moyen;
+E;E3;S2;entree;2026-12-12;moyen;
+E;E4;S2;sortie;2027-12-12;bon;
+L;L1;S1;3;2026;200000;50000
+L;L2;S2;12;2026;100000;50000
+I;I1;S1;fuite d'eau;2026-09-20;en_cours
+I;I2;S2;court-circuit;2027-01-01;en_cours
