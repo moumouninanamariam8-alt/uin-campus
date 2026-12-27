@@ -3,7 +3,7 @@
 **Projet intégrateur — POO en C++ moderne (UIN-Campus)**
 Équipe : Moumouni Nana Mariama ,Hamadou Garba Alfari Ramla , Soumaila Nomao Souraya
          
-  ·  Module : `residences universitaires`  ·  Espace de noms : `uin::residences`
+  ·  Module : `POO/residences universitaires`  ·  Espace de noms : `uin::residences`
 Jalon 1 — fichier `docs/conception.md`
 
 
@@ -189,14 +189,14 @@ classDiagram
   class GestionResidence {
     -vector~Residence~ residences
     -vector~DemandeLogement~ demandes
+    -vector~Attribution~ attributions
     -vector~Sejour~ sejours
-    -unique_ptr~PolitiqueAttribution~ politique
+    -ListeAttente attente
+    +ajouterDemande(demande)
     +enregistrerDemande(d)
-    +classerDemandes() vector~DemandeLogement~
-    +attribuer(d) Attribution
-    +entrer(a, edl) Sejour
-    +sortir(s, edl)
-    +changerPolitique(p)
+    +classerDemandes(politique) vector~DemandeLogement~
+    +enregistrerentree(attributionId,date,etat,observations) Sejour
+    +enregistrersortie(matricule,date,etat.observations)
   }
 
   class Matricule {
@@ -214,9 +214,9 @@ classDiagram
   DemandeLogement *-- CriteresAttribution
   DemandeLogement --> EtatDemande
   PolitiqueAttribution <|.. PolitiqueSociale
-  PolitiqueAttribution <|.. PolitiqueAcademique
-  PolitiqueAttribution <|.. PolitiqueDistance
-  PolitiqueAttribution <|.. PolitiquePonderee
+  PolitiqueAttribution <|.. PolitiqueEquilibree
+  PolitiqueAttribution <|.. PolitiqueMerite
+  PolitiqueAttribution <|.. PolitiqueMerite_strict
   GestionResidence o-- PolitiqueAttribution
   GestionResidence *-- Residence
   GestionResidence *-- DemandeLogement
@@ -267,18 +267,17 @@ Le **domaine** (`Residence` à `Incident`) ne dépend ni de la console, ni de JS
 | Relation | Choix | Justification |
 |---|---|---|
 | `Residence` → `Batiment` → `Chambre` | composition, `std::vector` par valeur | La résidence possède ses bâtiments ; durée de vie liée. |
-| `GestionResidence` → `PolitiqueAttribution` | `std::unique_ptr` | Propriété exclusive d'un objet polymorphe ; changement de politique à l'exécution. |
-| `Chambre` → observateurs | pointeur ou référence non possédante | Le sujet ne possède pas ses observateurs ; la durée de vie est gérée par `GestionResidence`. |
+| `GestionResidence` → `PolitiqueAttribution` |reference constante en parametre (`const PolitiqueAttribution&`)| la politique est choisie a chaque appel;le service ne la possede pas. |
+| `GestionResidence` →   donnees du module | composition,`std::vsector` et `ListeAttente` par valeur |le service possede toutes les donnees; dures de vie liee.  |
 | `Attribution`, `Sejour`, `EtatDesLieux`, `Loyer` → chambre/étudiant | identifiants (`numeroChambre`, `Matricule`) | Évite les pointeurs pendants et simplifie la persistance. |
 | `DemandeLogement` → étudiant | `Matricule` | Le socle reste propriétaire de `Etudiant`. |
 
-`[À COMPLÉTER : vérifier ces choix par rapport au code réel et au chapitre 14.]`
 
 ---
 
 ## 6. Hiérarchie ou variant, généricité, patrons
 
-**Hiérarchie (héritage + polymorphisme dynamique)** pour les politiques d'attribution : l'ensemble des politiques est *ouvert* (on peut en ajouter sans modifier le service). `PolitiqueSociale`, `PolitiqueAcademique`, `PolitiqueDistance` et `PolitiquePonderee` implémentent `PolitiqueAttribution`.
+**Hiérarchie (héritage + polymorphisme dynamique)** pour les politiques d'attribution : l'ensemble des politiques est *ouvert* (on peut en ajouter sans modifier le service). `PolitiqueSociale`, `Politiqueequilibree`, `Politiquemerite` et `Politiquemerite_strict` implémentent `PolitiqueAttribution`.
 
 **`std::variant`** pour `EtatChambre` et `EtatDemande` : les états forment un ensemble *fermé* et connu ; `std::visit` rend le traitement exhaustif et vérifié à la compilation, sans allocation dynamique.
 
@@ -298,41 +297,25 @@ Le **domaine** (`Residence` à `Incident`) ne dépend ni de la console, ni de JS
 
 ## 7. Format de persistance
 
-Format retenu : **JSON** pour la sauvegarde de l'état du campus (via `nlohmann_json`), **CSV** pour les jeux de données d'exemple et l'import des demandes (`donnees/campus.csv`, `donnees/demandes_import.csv`).
+Format retenu : **CSV** pour la sauvegarde de l'état du campus , les données d'exemple et l'import des demandes (`data/residences/campus.csv`, `data/residences/demandes_import.csv`).
 
-Exemple de fichier JSON (annoté ci-dessous) :
+Exemple de fichier CSV (annoté ci-dessous) :
 
-```json
-{
-  "residences": [
-    {
-      "nom": "Residence Centrale",
-      "batiments": [
-        {
-          "nom": "Batiment A",
-          "chambres": [
-            { "numero": 101, "type": "double", "capacite": 2, "occupants": ["M-0001"] },
-            { "numero": 102, "type": "simple", "capacite": 1, "occupants": [] }
-          ]
-        }
-      ]
-    }
-  ],
-  "demandes": [
-    {
-      "id": 1,
-      "etudiant": "M-0002",
-      "criteres": { "distanceKm": 320, "situationSociale": 3, "moyenne": 14.5 },
-      "etat": "EnAttente"
-    }
-  ],
-  "loyers": [
-    { "etudiant": "M-0001", "mois": 12, "montantFcfa": 15000, "montantPaye": 15000 }
-  ]
-}
+`campus.csv` :
 ```
+residence,batiment,numero_chambre,type,capacite,loyer_fcfa,etat,occupants
+residence centrale,Batiment A,101,double,2,15000,libre,...
+residence centrale,Batiment A,103,double,2,15000,partiellement_occupee,M-0100
+```
+`demandes_import.csv` :
+```
+id,matricule,distance_km,situation_sociale,moyenne
+1,M-0001,520,5,12,5
+2,M-0002,480,4,15,0
+```
+Les loyers sont des entiers en francs CFA.
 
-Annotations : `type` vaut `simple` ou `double` ; `occupants` liste des matricules ; `etat` est l'un des états du variant `EtatDemande` ; les montants sont des entiers en francs CFA. Les valeurs ci-dessus sont des exemples. `[À COMPLÉTER : colonnes exactes des deux fichiers CSV.]`
+Annotations : `type` vaut `simple` ou `double` ; `occupants` liste des matricules ; `etat` est l'un des états du variant `EtatDemande` ; les montants sont des entiers en francs CFA. Les valeurs ci-dessus sont des exemples. `campus.csv et demendes_import.csv`
 
 Un fichier invalide lève une erreur `DonneesInvalides` et laisse l'état en mémoire inchangé.
 
@@ -340,18 +323,16 @@ Un fichier invalide lève une erreur `DonneesInvalides` et laisse l'état en mé
 
 ## 8. Stratégie de test
 
-Les tests du module doivent couvrir les quatre cas incontournables du sujet. `[À COMPLÉTER : vérifier que chaque ligne ci-dessous correspond bien au contenu réel de vos fichiers de test.]`
+Les tests du module doivent couvrir les quatre cas incontournables du sujet.
 
 | Fichier de test | Ce qu'il vérifie |
 |---|---|
 | `test_chambre.cpp` | Chambre double à moitié occupée ; capacité jamais dépassée ; états cohérents |
 | `test_attribution.cpp` | Égalité de score départagée de façon déterministe ; attribution impossible (plus de chambres) ; changement de politique |
-| `test_liste_attente.cpp` | Réattribution automatique à la libération d'une chambre |
+| `test_liste_attente.cpp` | Ordre de la liste refus des doublons,classement selon la politique,annulation d'une demande |
 | `test_sejour.cpp` | Entrée, sortie, clôture du séjour ; sortie puis réattribution |
-| `test_loyer.cpp` *(prévu)* | Montants entiers, calcul du reste, impayés |
-| `test_persistence.cpp` *(prévu)* | Aller-retour JSON ; fichier invalide sans effet sur l'état |
 
-Outil : l'équipe utilise un en-tête maison `verif.h`. `[À COMPLÉTER : justifier ce choix, ou migrer vers GoogleTest comme prévu par la section 6.2 du cahier des charges.]` Les tests sont lancés en CI (`.github/workflows/ci.yml`) ; la branche principale doit rester verte.
+Outil : l'équipe utilise un en-tête maison `verif.hpp`. ce choix evite toute bibliotheque externe et reste simple a compiler. Les tests sont lancés en CI (`.github/workflows/ci.yml`) ; la branche principale doit rester verte.
 
 ---
 
@@ -359,14 +340,13 @@ Outil : l'équipe utilise un en-tête maison `verif.h`. `[À COMPLÉTER : justif
 
 | Rôle | Responsable | Périmètre |
 |---|---|---|
-| Domaine (chambres, demandes) | Ramala Alfari Garba | `Residence`, `Batiment`, `Chambre`, `DemandeLogement` |
-| Attribution et politiques | Souraya Nomao | `PolitiqueAttribution`, `Attribution`, `GestionResidence` |
-| Séjours, états des lieux, loyers | Nana Mariama | `Sejour`, `EtatDesLieux`, `Loyer` |
-| Persistance, rapports, application | Nana Mariama Moumouni | `Persistence`, `Rapports`, `app/main.cpp` |
+| Domaine (chambres, demandes) | Ramala Alfari Garba | `Residence`, `Batiment`, `Chambre`, `Sejour`,`EtatDesLieux` |
+| Attribution et liste | Souraya Nomao | `ListeAtttente`, `Attribution`, `DemandeLogement` |
+| Persistance, rapports, application | Nana Mariama Moumouni | `Persistence`, `Rapports`,`Loyer`,`Incidents`,`GestionResidence` `app/main.cpp` |
 | Tests, CI, documentation | Nana Mariama Moumouni | `tests/`, `ci.yml`, `docs/` |
 
 | Étape | Échéance | Contenu |
 |---|---|---|
 | Jalon 1 | fin S2 | Dossier de conception |
 | Jalon 2 | fin S4 | Version 1.1 : socle fonctionnel testé, CI verte, revue croisée |
-| Version 2.0 | [À COMPLÉTER] | Fonctionnalités avancées, rapport final |
+| Version 2.0 | 28/12/2026 | Fonctionnalités avancées, rapport final |

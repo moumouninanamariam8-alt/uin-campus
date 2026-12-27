@@ -158,6 +158,7 @@ void GestionResidence::ajouterDemandes(std::vector<DemandeLogement> demandes) {
 void GestionResidence::annulerDemande(std::string_view demandeId) {
     DemandeLogement* d = chercherDemande(demandeId);
     if (d == nullptr) throw ErreurResidence("demande inconnue : " + std::string(demandeId));
+    if (d->statut() == StatutDemande::Annulee) throw ErreurResidence("deja annulee");
     d->changerStatut(StatutDemande::Annulee);
     attente_.retirer(d->id());
 }

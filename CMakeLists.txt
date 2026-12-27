@@ -37,28 +37,32 @@ src/personne.cpp
 src/enseignant.cpp
 src/administratif.cpp
 src/evaluation.cpp
-src/GestionResidence.cpp
-src/Incident.cpp
-src/Loyer.cpp
-src/Persistance.cpp
-src/PolitiqueAttribution.cpp
-src/Rapports.cpp
-src/Attribution.cpp
-src/Batiment.cpp
-src/Date.cpp
-src/DemandeLogement.cpp
-src/ErreurResidence.cpp
-src/EtatDesLieux.cpp
-src/ListeAttente.cpp
-src/Sejour.cpp
-src/Validation.cpp
-src/Residence.cpp)
-
+src/residences/GestionResidence.cpp
+src/residences/Incident.cpp
+src/residences/Loyer.cpp
+src/residences/Persistence.cpp
+src/residences/PolitiqueAttribution.cpp
+src/residences/Rapports.cpp
+src/residences/Attribution.cpp
+src/residences/Batiment.cpp
+src/residences/Date.cpp
+src/residences/DemandeLogement.cpp
+src/residences/EtatDesLieux.cpp
+src/residences/ListeAttente.cpp
+src/residences/Sejour.cpp
+src/residences/Residence.cpp
+src/residences/Chambre.cpp)
 target_include_directories(uincampus_core PUBLIC ${PROJECT_SOURCE_DIR}/include)
 target_compile_definitions(uincampus_core PRIVATE UIN_VERSION="${PROJECT_VERSION}")
 target_link_libraries(uincampus_core PRIVATE uincampus_options)
 # ---------------------------------------------------------------
 # Application
 # ---------------------------------------------------------------
-add_executable(uin-campus app/main_relever.cpp)
+add_executable(uin-campus app/residences/main.cpp)
 target_link_libraries(uin-campus PRIVATE uincampus_core uincampus_options)
+enable_testing()
+foreach(nom attribution chambre liste_attente sejour)
+add_executable(test_${nom} tests/residences/test_${nom}.cpp)
+target_link_libraries(test_${nom} PRIVATE uincampus_core uincampus_options)
+add_test(NAME ${nom} COMMAND test_${nom})
+endforeach()

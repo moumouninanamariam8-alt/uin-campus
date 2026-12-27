@@ -13,10 +13,9 @@ return etat == EtatChambre::Disponible ? "disponible" : "en maintenance";
 Chambre::Chambre(std::string numero, TypeChambre type)
 : numero_{std::move(numero)}, type_{type} {
 // all_of est vrai aussi pour un texte vide : on refuse « vide » et « que des espaces »
-const bool numeroVide = std::ranges::all_of(
-numero_, [](unsigned char c) { return std::isspace(c) != 0; });
-if (numeroVide) {
-throw ErreurResidence{"Chambre : le numéro ne peut pas être vide."};
+const bool numeroVide = std::ranges::all_of(numero_, [](unsigned char c) { return std::isspace(c) != 0; });
+if (numeroVide || numero_.find(';') != std::string::npos) {
+throw ErreurResidence{"Chambre : le numéro est invalide."};
 }
 }
 Chambre::Chambre(std::string numero, TypeChambre type, EtatChambre etat, int occupants)
